@@ -1,0 +1,567 @@
+/*
+  Mozart Way, landing v2. Wzór wyglądu: viktor.com (zmierzony 25.11.2026):
+  kremowe tło, atramentowy tekst, jeden fioletowy akcent, gradient brzoskwinia → fiolet → indygo
+  tylko w panelach i w drugiej linii nagłówków, przyciski-pigułki, lekkie duże nagłówki.
+  Kolory marki z LANDING_HUB/brands/mozart-way/brand.json. Fonty: Outfit i Golos Text
+  (zamienniki płatnych UlmGrotesk i Gellix, oba z polskimi znakami).
+*/
+.mwv2 {
+  --cream: #faf5f1;
+  --paper: #ffffff;
+  --ink: #0b0f1a;
+  --muted: #6b6878;
+  --line: rgba(11, 15, 26, 0.09);
+  --violet: #7c3aed;
+  --violet-deep: #6527d3;
+  --violet-soft: #f1ebfe;
+  --indigo: #1c0b57;
+  --peach: #ffc9a8;
+
+  font-family: 'Golos Text', ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mwv2 .display {
+  font-family: 'Outfit', 'Golos Text', ui-sans-serif, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.mwv2 .grad-text {
+  background: radial-gradient(260% 190% at 30% -90%, #ffbd9e 0%, #fdbca0 8%, #a78bfa 48%, #7c3aed 78%, #2b0f73 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.12em;
+}
+
+.mwv2 .grad-text-light {
+  background: linear-gradient(90deg, #ffd3bb 0%, #f5b8a6 45%, #d8c7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.12em;
+}
+
+/* Pierwszy ekran: krem u góry, od połowy przechodzi w brzoskwinię i fiolet pod oknem systemu (jak u viktora). */
+.mwv2 .hero-bg {
+  background:
+    radial-gradient(42% 20% at 0% 72%, rgba(255, 189, 158, 0.75) 0%, rgba(255, 189, 158, 0) 100%),
+    linear-gradient(180deg, var(--cream) 0%, var(--cream) 34%, #f1e6f6 50%, #c3adf9 72%, #8a63f2 90%, #7447e6 100%);
+}
+/* Szklana ramka okna z systemem. */
+.mwv2 .hero-window {
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 50px 90px -40px rgba(28, 11, 87, 0.55);
+}
+@keyframes mw-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.mwv2 .hero-tab-progress {
+  animation: mw-tab-progress linear both;
+}
+
+/* Okno w pierwszym ekranie (DemoWindow, demoScenes, demoScreens): ekran systemu + czat AI. Krzywe zmierzone na viktor.com. */
+.mwv2 .demo {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.mwv2 .demo-row-on {
+  background: linear-gradient(to right, rgba(124, 58, 237, 0.04) 0%, rgba(124, 58, 237, 0.2) 100%);
+}
+/* Pierścień fokusu (tylko klawiatura) rysowany do środka, żeby nie ucinał go przewijany pasek ani krawędź okna. */
+.mwv2 .demo-row:focus-visible {
+  border-radius: 10px;
+  outline-offset: -2px;
+}
+.mwv2 .demo-pill:focus-visible {
+  border-radius: 999px;
+  outline-offset: -2px;
+}
+.mwv2 .demo-btn:focus-visible {
+  border-radius: 10px;
+  outline-offset: 2px;
+}
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mwv2 .demo-in {
+  animation: demo-in 0.32s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+@keyframes demo-thread {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mwv2 .demo-thread {
+  animation: demo-thread 0.24s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+@keyframes demo-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.mwv2 .demo-pop {
+  display: inline-flex;
+  animation: demo-pop 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes demo-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mwv2 .demo-drop {
+  animation: demo-drop 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+@keyframes demo-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.mwv2 .demo-grow {
+  transform-origin: left;
+  animation: demo-grow 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mwv2 .demo-spin {
+  animation: demo-spin 0.8s linear infinite;
+}
+@keyframes demo-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.mwv2 .demo-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--violet);
+  animation: demo-caret 0.8s step-end infinite;
+}
+@keyframes demo-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.mwv2 .demo-grow-y {
+  transform-origin: bottom;
+  animation: demo-grow-y 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+.mwv2 .demo-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 15, 26, 0.15) transparent;
+}
+/* AI pracuje na ekranie systemu: pierścień na elemencie, który AI właśnie czyta albo zmienia (kursory agentów: AgentCursors). */
+.mwv2 .demo-focus {
+  z-index: 2;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 2px var(--violet),
+    0 0 0 6px rgba(124, 58, 237, 0.16);
+  transition: box-shadow 0.25s;
+}
+/* Nowe zgłoszenie wjeżdża na listę i na chwilę się podświetla. */
+@keyframes demo-lead {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+    background-color: rgba(124, 58, 237, 0.16);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+    background-color: rgba(124, 58, 237, 0.12);
+  }
+  to {
+    background-color: rgba(124, 58, 237, 0.05);
+  }
+}
+.mwv2 .demo-lead {
+  animation: demo-lead 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+/* Świecąca obwódka znaku AI, kiedy AI pracuje. */
+/* AI pracuje (AiMark): cienka obwódka w fioletach marki, po której powoli wędruje światło, i spokojnie
+   oddychająca gwiazdka. Zastępuje rozmytą tęczową poświatę (uwaga właściciela 1.12.2026: „bardziej profesjonalna”). */
+@property --demo-ring-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes demo-ring {
+  to {
+    --demo-ring-a: 360deg;
+  }
+}
+.mwv2 .demo-ring {
+  padding: 1.5px;
+  background: conic-gradient(from var(--demo-ring-a), rgba(167, 139, 250, 0.15) 0deg, #c4b5fd 70deg, #7c3aed 130deg, rgba(167, 139, 250, 0.15) 200deg, rgba(167, 139, 250, 0.15) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  box-shadow: 0 0 14px -2px rgba(124, 58, 237, 0.35);
+  animation: demo-ring 2.4s linear infinite;
+}
+@keyframes demo-breathe {
+  50% {
+    opacity: 0.72;
+  }
+}
+.mwv2 .demo-breathe {
+  animation: demo-breathe 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mwv2 .demo-ring,
+  .mwv2 .demo-breathe {
+    animation: none;
+  }
+}
+/* Cyfry i tytuły ekranów krojem nagłówków strony; kafle liczb jak w panelu z viktor.com (krem z cienką obwódką). */
+.mwv2 .demo-num {
+  font-family: 'Outfit', Inter, ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.mwv2 .demo-tile {
+  background: #faf6f2;
+  box-shadow: inset 0 0 0 1px rgba(11, 15, 26, 0.07);
+}
+/* Wykresy: linia rysuje się od lewej, pola i punkty wchodzą łagodnie. */
+@keyframes demo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.mwv2 .demo-draw {
+  stroke-dasharray: 1;
+  animation: demo-draw 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+@keyframes demo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mwv2 .demo-fade {
+  animation: demo-fade 0.5s ease-out both;
+}
+/* Silnik powiadomień: kropka wędruje od zdarzenia do kanału. */
+@keyframes demo-flow {
+  from {
+    left: 12%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 87%;
+    opacity: 0;
+  }
+}
+.mwv2 .demo-flow {
+  animation: demo-flow 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+/* „Przed i po”: ręczne czynności przekreślają się jedna po drugiej. */
+@keyframes demo-strike {
+  to {
+    background-size: 100% 1.5px;
+  }
+}
+.mwv2 .demo-strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px;
+  animation: demo-strike 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+/* Poprzednia wersja okna (SystemApp, nieużywana od 27.11.2026): scena 1600×1000 w kolorach i foncie aplikacji. */
+.mwv2 .sys {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: #f5f7fa;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mwv2 .sys * {
+  box-sizing: border-box;
+}
+.mwv2 .sys-hit {
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.mwv2 .sys-hit:hover {
+  filter: brightness(1.2);
+}
+.mwv2 .sys-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.mwv2 .sys-row:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+@keyframes sys-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mwv2 .sys-rise {
+  animation: sys-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes sys-lead-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    margin-bottom: -72px;
+    background-color: rgba(16, 185, 129, 0.16);
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+    margin-bottom: 0;
+    background-color: rgba(16, 185, 129, 0.12);
+  }
+  to {
+    background-color: rgba(16, 185, 129, 0);
+  }
+}
+.mwv2 .sys-lead-in {
+  animation: sys-lead-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes sys-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+.mwv2 .sys-pop {
+  animation: sys-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes sys-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mwv2 .sys-drop {
+  animation: sys-drop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+/* „AI pracuje”: kręcące się kółko, oddychające linie, kursor pisania. */
+@keyframes sys-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mwv2 .sys-spin {
+  animation: sys-spin 0.8s linear infinite;
+}
+@keyframes sys-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.mwv2 .sys-shimmer {
+  background: linear-gradient(90deg, #2a2f38 25%, #3a414d 50%, #2a2f38 75%) 0 0 / 200% 100%;
+  animation: sys-shimmer 1.4s linear infinite;
+}
+@keyframes sys-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.mwv2 .sys-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #10b981;
+  animation: sys-caret 0.8s step-end infinite;
+}
+/* Wykresy: słupki rosną od osi, linia pojawia się po nich. */
+@keyframes sys-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes sys-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes sys-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mwv2 .sys-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #454c58 transparent;
+}
+
+.mwv2 .panel-indigo {
+  background: linear-gradient(180deg, #1c0b57 0%, #3b1aa0 48%, #8f6ff5 100%);
+}
+.mwv2 .panel-dusk {
+  background: linear-gradient(205deg, #f3a68c 0%, #8b5cf6 34%, #3b1aa0 70%, #1c0b57 100%);
+}
+.mwv2 .panel-peach {
+  background: linear-gradient(165deg, #ffe7ae 0%, #ffc9a8 48%, #ffb39a 100%);
+}
+.mwv2 .band-indigo {
+  background: linear-gradient(180deg, #7447e6 0%, #4a23b4 30%, #1c0b57 72%);
+}
+.mwv2 .numbers-canvas {
+  background:
+    radial-gradient(70% 55% at 50% 108%, rgba(124, 58, 237, 0.6) 0%, rgba(124, 58, 237, 0) 70%),
+    radial-gradient(40% 35% at 8% 0%, rgba(255, 189, 158, 0.16) 0%, rgba(255, 189, 158, 0) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    #140a3a;
+}
+.mwv2 .closing-bg {
+  background:
+    radial-gradient(50% 40% at 0% 100%, rgba(255, 201, 168, 0.8) 0%, rgba(255, 201, 168, 0) 100%),
+    radial-gradient(60% 50% at 100% 30%, rgba(167, 139, 250, 0.75) 0%, rgba(167, 139, 250, 0) 100%),
+    linear-gradient(180deg, var(--paper) 0%, #e9defe 55%, #f6dccd 100%);
+}
+.mwv2 .footer-card {
+  background: linear-gradient(180deg, #7a62c4 0%, #4b2fa6 42%, #1c0b57 100%);
+}
+
+/* Biała karta interfejsu na gradiencie: cienka jasna obwódka jak szkło. */
+.mwv2 .ui-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.28),
+    0 18px 40px -18px rgba(28, 11, 87, 0.45);
+}
+
+.mwv2 .window {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.45),
+    0 40px 80px -40px rgba(28, 11, 87, 0.45);
+}
+
+.mwv2 :focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.mwv2 .no-scrollbar {
+  scrollbar-width: none;
+}
+.mwv2 .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mwv2 * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Nowy pierwszy ekran (TopHero): brzoskwiniowa i fioletowa poświata na kremowym tle, u dołu przejście w biel karuzeli. */
+.mwv2 .top-hero-bg {
+  background:
+    radial-gradient(36% 42% at 6% 50%, rgba(255, 189, 158, 0.7) 0%, rgba(255, 189, 158, 0) 100%),
+    radial-gradient(40% 48% at 94% 36%, rgba(168, 137, 245, 0.5) 0%, rgba(168, 137, 245, 0) 100%),
+    radial-gradient(50% 40% at 50% 0%, rgba(241, 230, 246, 0.9) 0%, rgba(241, 230, 246, 0) 100%),
+    linear-gradient(180deg, var(--cream) 0%, #fbf4f4 70%, #ffffff 100%);
+}
+
+/* Bez wiszących pojedynczych słów na końcu akapitów (audyt designu 4.12.2026). */
+.mwv2 p,
+.mwv2 li {
+  text-wrap: pretty;
+}

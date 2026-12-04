@@ -10,6 +10,7 @@ import Resume from './pages/Resume';
 import SalesResume from './pages/SalesResume';
 import TechResume from './pages/TechResume';
 import Demo from './pages/Demo';
+import EducationV2 from './pages/EducationV2';
 
 /**
  * Page registry. Add new service landings here as Dr Strange generates them.
@@ -35,6 +36,11 @@ export const router = createBrowserRouter([
   {
     path: '/strony-www',
     element: <WebDev />,
+  },
+  {
+    // Podgląd nowego landingu (styl viktor.com). Nie jest stroną główną.
+    path: '/v2',
+    element: <EducationV2 />,
   },
   {
     path: '/education',

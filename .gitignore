@@ -45,3 +45,9 @@ questions.md
 
 .vercel
 .env*.local
+.gstack/
+
+# Podgląd landingu v2 (generowane przez scripts/v2-podglad.py i vite.v2.config.ts)
+_check/
+_podglad/
+dist-v2/
