@@ -15,6 +15,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Mozart Way. Wszystkie prawa zastrzeżone.
           </p>
         </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground/70">
+          Łukasz Szczurek Mozart Way, ul. Parkowa 23, 05-805 Otrębusy, NIP 5342708101, REGON 544002590
+        </p>
       </div>
     </footer>
   )

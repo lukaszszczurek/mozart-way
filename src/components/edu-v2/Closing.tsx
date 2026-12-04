@@ -161,9 +161,10 @@ export function Closing() {
             </div>
           </div>
 
-          {/* Bez nazwy firmy, adresu, NIP i REGON (decyzja właściciela 2.12.2026: „bez tych informacji jednak”). */}
-          <div className="mx-7 mt-12 border-t border-white/20 py-6 text-sm text-white/70 sm:mx-12 lg:mx-20">
-            <p>© {new Date().getFullYear()} Mozart Way</p>
+          {/* Dane firmy (decyzja właściciela 5.12.2026 przy publikacji: potrzebne do weryfikacji firmy w Mecie). Źródło: vault/wiki/mozart-way.md. */}
+          <div className="mx-7 mt-12 flex flex-col gap-1.5 border-t border-white/20 py-6 text-sm text-white/70 sm:mx-12 lg:mx-20 lg:flex-row lg:items-center lg:justify-between">
+            <p>© {new Date().getFullYear()} Łukasz Szczurek Mozart Way</p>
+            <p className="tabular-nums">ul. Parkowa 23, 05-805&nbsp;Otrębusy · NIP&nbsp;5342708101 · REGON&nbsp;544002590</p>
           </div>
 
           <p

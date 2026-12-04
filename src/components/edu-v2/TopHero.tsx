@@ -10,11 +10,9 @@ import NotificationStack from './NotificationStack'
   Ten sam dzień: „hero powinno być mniej nijakie” → gradient (top-hero-bg). Unoszące się karteczki z logotypami
   i piktogramami wokół tytułu właściciel odrzucił jako „cringe”: „niech na razie będzie gradient tylko”.
   4.12.2026: pod przyciskami stos powiadomień w stylu iPhone’a (NotificationStack), wybór właściciela.
-  4.12.2026: podgląd z ilustracją warsztatu (H1, Higgsfield, styl tuszu) do porównania, nie domyślnie:
-  /v2?hero=a (tekst po lewej, ilustracja po prawej, powiadomienie na rogu), /v2?hero=b (układ środkowy, ilustracja
-  pod przyciskami). Po decyzji właściciela zostaje jedna wersja, a przełącznik do usunięcia.
+  5.12.2026: wybór właściciela przy publikacji na mozartway.com: tekst po lewej, ilustracja warsztatu po prawej
+  (H1, Higgsfield, styl tuszu, wycięta z tła), pod nią powiadomienia z lewarami. Inne warianty usunięte.
 */
-const MODE = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('hero') : null
 const ART = '/v2/hero/warsztat.webp'
 // Ilustracja wycięta z tła (zalewanie od krawędzi, białe ubrania w konturach zostają), więc stoi czysto na gradiencie.
 // Tylko jej dolny i lewy brzeg (ucięte krzesła, stół i plecy) miękko znikają.
@@ -46,8 +44,7 @@ const Ctas = ({ className }: { className: string }) => (
 )
 
 export default function TopHero() {
-  if (MODE === 'a')
-    return (
+  return (
       <section id="top" className="top-hero-bg">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 pb-16 pt-32 sm:px-8 sm:pt-40 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:pb-20 lg:pt-36">
           <div className="text-center lg:text-left">
@@ -71,30 +68,5 @@ export default function TopHero() {
           </div>
         </div>
       </section>
-    )
-  if (MODE === 'b')
-    return (
-      <section id="top" className="top-hero-bg">
-        <div className="mx-auto max-w-[1280px] px-4 pb-10 pt-32 sm:px-8 sm:pt-40 lg:pt-40">
-          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-            <Title className="display text-[2.5rem] leading-[1.06] sm:text-[3.5rem] lg:text-[4.5rem] lg:leading-[1.04]" />
-            <Lead className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)] [text-wrap:balance]" />
-            <Ctas className="mt-8 flex w-full flex-wrap items-center justify-center gap-3" />
-            <img src={ART} alt={ART_ALT} width={1100} height={1100} className="-mb-6 mt-4 w-full max-w-[520px]" />
-          </div>
-        </div>
-      </section>
-    )
-  return (
-    <section id="top" className="top-hero-bg">
-      <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-32 sm:px-8 sm:pt-40 lg:pb-20 lg:pt-44">
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <Title className="display text-[2.5rem] leading-[1.06] sm:text-[3.5rem] lg:text-[4.5rem] lg:leading-[1.04]" />
-          <Lead className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)] [text-wrap:balance]" />
-          <Ctas className="mt-8 flex w-full flex-wrap items-center justify-center gap-3" />
-          <NotificationStack />
-        </div>
-      </div>
-    </section>
   )
 }

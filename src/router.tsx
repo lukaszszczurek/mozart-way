@@ -19,6 +19,7 @@ import EducationV2 from './pages/EducationV2';
 const pageMap: Record<string, React.ComponentType> = {
   'strony-www': WebDev,
   'education': Education,
+  'education-v2': EducationV2,
   'mastermode': Mastermode,
   'mozart-ads': MozartAdsPage,
   'home-minimal': Home,
@@ -38,7 +39,7 @@ export const router = createBrowserRouter([
     element: <WebDev />,
   },
   {
-    // Podgląd nowego landingu (styl viktor.com). Nie jest stroną główną.
+    // Nowy landing (styl viktor.com); od 5.12.2026 także strona główna (site.config.json).
     path: '/v2',
     element: <EducationV2 />,
   },
