@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /umowa/
+
+Sitemap: https://mozartway.com/sitemap.xml
