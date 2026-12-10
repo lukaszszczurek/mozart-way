@@ -61,9 +61,18 @@
         } catch (e) {}
       })();
     </script>
+
+    <!-- Ekran ładowania: widoczny tylko zanim React podmieni zawartość #root (bundle ~1,2 MB) -->
+    <style>
+      .boot{position:fixed;inset:0;background:#faf5f1;display:flex;align-items:center;justify-content:center}
+      .boot-spin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(124,58,237,.18);border-top-color:#7c3aed;animation:boot-spin .8s linear infinite}
+      .boot-legal{position:absolute;bottom:16px;left:16px;right:16px;margin:0;font:12px/1.4 sans-serif;color:#6b6878;text-align:center}
+      @keyframes boot-spin{to{transform:rotate(360deg)}}
+    </style>
   </head>
   <body>
-    <div id="root"><p style="font:12px sans-serif;text-align:center">Łukasz Szczurek Mozart Way, NIP 5342708101, REGON 544002590</p></div>
+    <!-- Linia z NIP/REGON musi zostać w HTML (weryfikacja firmy w Mecie) -->
+    <div id="root"><div class="boot"><div class="boot-spin" role="status" aria-label="Ładowanie"></div><p class="boot-legal">Łukasz Szczurek Mozart Way, NIP 5342708101, REGON 544002590</p></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
