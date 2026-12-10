@@ -2,7 +2,7 @@ import * as React from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Bot, CalendarCheck, Check, ChevronLeft, ChevronRight, Inbox, Send, Wallet } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { BOOK_HREF, Button, EMAIL, Reveal, SectionHead, nb } from './primitives'
+import { BOOK_HREF, Button, Reveal, SectionHead, nb } from './primitives'
 
 /*
   Karuzela usług pod hero (ustalenia z właścicielem 1.12.2026, sesja pytań):
@@ -14,7 +14,7 @@ import { BOOK_HREF, Button, EMAIL, Reveal, SectionHead, nb } from './primitives'
   - pierwsza rozmowa darmowa, audyt płatny (napisane wprost w karcie doradztwa);
   - o dofinansowaniu z BUR nie piszemy, dopóki nie ma wpisu do bazy.
 */
-export const TRAINING_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Szkolenie z AI dla personelu')}`
+export const TRAINING_HREF = BOOK_HREF
 const SEC = 8
 
 type Slide = {
