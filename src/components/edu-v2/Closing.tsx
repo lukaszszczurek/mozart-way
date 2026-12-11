@@ -94,14 +94,31 @@ export function Faq() {
   Finał i stopka jak u viktora: wezwanie na jasnym gradiencie, pod nim stopka jako zaokrąglona karta
   z ogromną nazwą marki w tle. Stopka na bazie 21st.dev „Footer with Suite” (scrollxui, id 29773).
 */
-export function Closing() {
+const FOOTER_LINKS = [
+  ['Demo', '#demo'],
+  ['Dlaczego Mozart Way', '#dlaczego'],
+  ['Jak zacząć', '#kroki'],
+  ['Pytania', '#pytania'],
+]
+
+export function Closing({
+  title = (
+    <>
+      Sprawdź, co AI zrobi <span className="grad-text">w&nbsp;Twojej placówce.</span>
+    </>
+  ),
+  tagline = 'System do zarządzania placówką edukacyjną. Zbudowany przez szkołę.',
+  links = FOOTER_LINKS,
+}: {
+  title?: React.ReactNode
+  tagline?: string
+  links?: string[][]
+} = {}) {
   return (
     <div className="closing-bg">
       <section className="mx-auto max-w-[1280px] px-5 pb-16 pt-24 text-center sm:px-8 lg:pb-24 lg:pt-36">
         <Reveal className="flex flex-col items-center">
-          <h2 className="display max-w-3xl text-[2.5rem] leading-[1.06] sm:text-6xl lg:text-[4rem]">
-            Sprawdź, co AI zrobi <span className="grad-text">w&nbsp;Twojej placówce.</span>
-          </h2>
+          <h2 className="display max-w-3xl text-[2.5rem] leading-[1.06] sm:text-6xl lg:text-[4rem]">{title}</h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-[var(--ink)]/75">
             {nb('Umów darmową rozmowę. 40 minut na Google Meet.')}
           </p>
@@ -118,18 +135,13 @@ export function Closing() {
             <div>
               <MozartWayLogo iconSize={28} variant="light" className="brightness-0 invert" />
               <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-white/80">
-                System do zarządzania placówką edukacyjną. Zbudowany przez szkołę.
+                {tagline}
               </p>
             </div>
             <div>
               <p className="display text-lg tracking-[-0.02em]">Strona</p>
               <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-white/80">
-                {[
-                  ['Demo', '#demo'],
-                  ['Dlaczego Mozart Way', '#dlaczego'],
-                  ['Jak zacząć', '#kroki'],
-                  ['Pytania', '#pytania'],
-                ].map(([l, h]) => (
+                {links.map(([l, h]) => (
                   <li key={h}>
                     <a href={h} className="hover:text-white">
                       {l}
