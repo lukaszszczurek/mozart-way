@@ -14,7 +14,7 @@ const LINKS = [
   { label: 'Pytania', href: '#pytania' },
 ]
 
-export default function Nav() {
+export default function Nav({ links = LINKS }: { links?: { label: string; href: string }[] }) {
   return (
     <div className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6 lg:px-10">
       <header className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between rounded-b-[26px] bg-white/95 pl-5 pr-3 shadow-[0_1px_0_0_var(--line),0_12px_30px_-22px_rgba(28,11,87,0.35)] backdrop-blur sm:pl-8 sm:pr-3">
@@ -22,7 +22,7 @@ export default function Nav() {
           <MozartWayLogo iconSize={30} variant="dark" />
         </a>
         <nav aria-label="Sekcje strony" className="hidden items-center gap-1 lg:flex">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a
               key={l.href}
               href={l.href}

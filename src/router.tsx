@@ -11,6 +11,7 @@ import SalesResume from './pages/SalesResume';
 import TechResume from './pages/TechResume';
 import Demo from './pages/Demo';
 import EducationV2 from './pages/EducationV2';
+import Szkolenia from './pages/Szkolenia';
 
 /**
  * Page registry. Add new service landings here as Dr Strange generates them.
@@ -42,6 +43,11 @@ export const router = createBrowserRouter([
     // Nowy landing (styl viktor.com); od 5.12.2026 także strona główna (site.config.json).
     path: '/v2',
     element: <EducationV2 />,
+  },
+  {
+    // Szkolenia i doradztwo; adres w profilu dostawcy w Bazie Usług Rozwojowych (9.12.2026).
+    path: '/szkolenia',
+    element: <Szkolenia />,
   },
   {
     path: '/education',
